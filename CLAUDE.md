@@ -21,11 +21,22 @@ The name: French + reconnaissance (recognition, memory, adaptation).
 - **Portability.** No gstack dependencies. Works on any AI harness that supports skills.
 - **Accuracy.** All French content must be grammatically correct with proper accents.
 
+## Frequency Data
+
+`reference/frequency/` contains JSON files sourced from established French corpus research (Lexique 3, subtitle corpora):
+- `verbs.json` (~150 entries) — rank, group, pattern, auxiliary, past participle
+- `nouns.json` (~300 entries) — rank, gender, level
+- `adjectives.json` (~120 entries) — rank, feminine form, irregular flag
+- `adverbs.json` (~60 entries) — rank, level
+
+These drive the A1-B1 curriculum. B2+ content is AI-generated based on the student's profile.
+
 ## Editing Guidelines
 
-- Progress schema changes must be reflected in SKILL.md, `bin/progress.sh`, and README.
-- Reference files are data (structured tables), not prose. Keep under 200 lines each.
-- Frequency data in `reference/frequency/` is JSON. Sourced from established corpus data.
+- Progress schema changes must be reflected in SKILL.md (Section 2), `bin/progress.sh`, and README.
+- Reference files (grammar/vocabulary/exercises) are markdown tables. Keep under 200 lines each.
+- Frequency data is JSON. Accuracy is critical — wrong genders or auxiliaries cause wrong teaching.
+- The student profile schema in SKILL.md Section 2 is the source of truth.
 
 ## Testing
 
