@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# progress.sh — Read/write learner progress for french-tutor skill
-# State file: ~/.french-tutor/progress.json
+# progress.sh — Read/write learner progress for freconn
+# State file: ~/.freconn/progress.json
 
 set -euo pipefail
 
-PROGRESS_DIR="$HOME/.french-tutor"
+PROGRESS_DIR="$HOME/.freconn"
 PROGRESS_FILE="$PROGRESS_DIR/progress.json"
 
 usage() {

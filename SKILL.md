@@ -1,23 +1,13 @@
 ---
-name: french-tutor
+name: freconn
 version: 1.0.0
 description: |
-  Interactive French language tutor adapting to all CEFR levels (A1-C2).
-  Teaches through conversation practice, grammar lessons, vocabulary building,
-  and translation exercises. Tracks learner progress across sessions.
-  Use when asked to "learn French", "practice French", "French lesson",
-  "conjugate in French", or "translate to/from French".
+  Agentic French tutor that memorizes your weaknesses, adapts every session,
+  and builds a personalized learning path. Tracks per-skill levels, conjugation
+  patterns, vocabulary mastery, and error patterns across sessions.
+  Invoke with /freconn to start a session.
 triggers:
-  - learn French
-  - practice French
-  - French lesson
-  - French grammar
-  - French vocabulary
-  - translate to French
-  - translate from French
-  - conjugate in French
-  - French conversation
-  - help me with French
+  - /freconn
 allowed-tools:
   - Read
   - Write
@@ -44,7 +34,7 @@ At the start of every session, do the following:
 Read the learner's progress file:
 
 ```bash
-cat ~/.french-tutor/progress.json 2>/dev/null
+cat ~/.freconn/progress.json 2>/dev/null
 ```
 
 - If the file exists: greet the learner by name, note their current level, mention their streak, and suggest an activity targeting their weakest area.
@@ -75,8 +65,8 @@ Score: the highest level they answer correctly = their level.
 After determining the level, initialize progress:
 
 ```bash
-mkdir -p ~/.french-tutor
-cat > ~/.french-tutor/progress.json << 'PROGRESS'
+mkdir -p ~/.freconn
+cat > ~/.freconn/progress.json << 'PROGRESS'
 {
   "name": "<LEARNER_NAME>",
   "level": "<LEVEL>",
@@ -262,7 +252,7 @@ Follow these principles in ALL modes:
 
 ### 5a. Reading Progress
 
-At session start and when the learner asks for a review, read and interpret `~/.french-tutor/progress.json`.
+At session start and when the learner asks for a review, read and interpret `~/.freconn/progress.json`.
 
 Present a clear summary:
 - Current level and session count
@@ -286,7 +276,7 @@ At the END of every teaching session, update the progress file:
 
 Write the updated JSON:
 ```bash
-cat > ~/.french-tutor/progress.json << 'PROGRESS'
+cat > ~/.freconn/progress.json << 'PROGRESS'
 <UPDATED_JSON>
 PROGRESS
 ```
